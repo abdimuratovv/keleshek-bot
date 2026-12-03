@@ -16,8 +16,9 @@ def test_real_content_valid():
 
 
 def test_disclaimer_exact():
-    assert load_content(CONTENT).confidence.disclaimer.startswith("Bul test diagnoz emes")
-    assert load_content(CONTENT).confidence.disclaimer == DISCLAIMER
+    disclaimer = load_content(CONTENT).confidence.disclaimer
+    assert disclaimer.startswith("Bul test diagnoz emes")
+    assert disclaimer == DISCLAIMER
 
 
 def test_four_reverse_statements():
