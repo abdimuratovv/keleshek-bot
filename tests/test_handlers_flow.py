@@ -163,6 +163,9 @@ async def test_quiz_run_ignores_double_taps_and_forged_options(harness):
     assert len(attempts) == 1
     assert attempts[0].module == "quiz"
     assert attempts[0].details["answers"] == [0] * 10
+    level, correct = _expected_quiz(h.content, [0] * 10)
+    assert (attempts[0].result_key, attempts[0].score) == (level, correct)
+    assert attempts[0].details["correct"] == correct
     assert _alerts(h, start) == []  # no false "stale" after the final double tap
     assert await h.fsm.get_state() is None
     # every callback is answered exactly once
@@ -266,3 +269,66 @@ async def test_expired_query_on_last_next_still_saves_and_shows_result(harness):
     shown = h.last(EditMessageText)
     assert shown.text == render_result(h.content, "quiz", a.result_key, a.score, a.details)
     assert shown.reply_markup == result_kb(h.content.texts, "quiz")
+
+
+def _expected_quiz(content, answers):
+    correct = sum(1 for a, q in zip(answers, content.quiz.questions) if a == q.correct)
+    level = next(lv.key for lv in content.quiz.levels if lv.min <= correct <= lv.max)
+    return level, correct
+
+
+async def test_career_flow_stores_direction_keys(harness):
+    h = harness
+    await h.register()
+    await h.press(MenuCB(action="career"))
+    run = await h.run_id()
+    picked = []
+    for q, question in enumerate(h.content.career.questions):
+        dirs = [o.direction for o in question.options]
+        opt = dirs.index("ai") if "ai" in dirs else 0
+        picked.append(dirs[opt])
+        await h.press(AnswerCB(module="career", run=run, q=q, opt=opt))
+    attempts = await h.repo.all_attempts()
+    assert len(attempts) == 1
+    a = attempts[0]
+    assert (a.module, a.result_key, a.score) == ("career", "ai", 8)
+    assert a.details["scores"]["ai"] == 8
+    assert a.details["answers"] == picked
+    assert sum(a.details["scores"].values()) == 12
+    shown = h.last(EditMessageText)
+    assert shown.text == render_result(h.content, "career", "ai", 8, a.details)
+
+
+async def test_story_flow_stores_trait_keys(harness):
+    h = harness
+    await h.register()
+    await h.press(MenuCB(action="story"))
+    run = await h.run_id()
+    picked = []
+    for q, scene in enumerate(h.content.story.scenes):
+        traits = [o.trait for o in scene.options]
+        opt = traits.index("researcher") if "researcher" in traits else 0
+        picked.append(traits[opt])
+        await h.press(AnswerCB(module="story", run=run, q=q, opt=opt))
+        await h.press(NextCB(module="story", run=run, q=q))
+    attempts = await h.repo.all_attempts()
+    assert len(attempts) == 1
+    a = attempts[0]
+    expected = picked.count("researcher")
+    assert expected >= 4
+    assert (a.module, a.result_key, a.score) == ("story", "researcher", expected)
+    assert a.details["scores"]["researcher"] == expected
+    assert a.details["answers"] == picked
+    assert sum(a.details["scores"].values()) == len(h.content.story.scenes)
+
+
+async def test_confidence_flow_stores_level_and_total(harness):
+    h = harness
+    await h.register()
+    await h.press(MenuCB(action="confidence"))
+    run = await h.run_id()
+    for q in range(10):
+        await h.press(AnswerCB(module="confidence", run=run, q=q, opt=0))
+    (a,) = await h.repo.all_attempts()
+    assert (a.module, a.result_key, a.score) == ("confidence", "level_2", 28)
+    assert a.details == {"answers": [0] * 10, "total": 28}

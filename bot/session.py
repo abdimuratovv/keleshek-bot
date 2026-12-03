@@ -63,6 +63,18 @@ def classify(state: RunState | None, module: str, run_id: str, q: int,
     return "ok"
 
 
+def answer_value(content: Content, module: str, index: int, opt: int) -> Any:
+    """What a tapped option stores in ``answers``: the direction key (career), the trait key
+    (story), or the option index itself (confidence, quiz) — as ``compute_result`` expects."""
+    if module == "career":
+        return content.career.questions[index].options[opt].direction
+    if module == "story":
+        return content.story.scenes[index].options[opt].trait
+    if module in ("confidence", "quiz"):
+        return opt
+    raise KeyError(module)
+
+
 def apply_answer(state: RunState, value: Any) -> RunState:
     answers = [*state.answers, value]
     if state.module in _WAITS_FOR_NEXT:

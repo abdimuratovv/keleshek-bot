@@ -12,8 +12,8 @@ from bot.handlers.common import (IsRegistered, ModuleRun, safe_answer, send_main
                                  show, txt)
 from bot.keyboards import AnswerCB, NextCB, letters_kb, next_kb, result_kb, scale_kb
 from bot.render import render_question, render_quiz_feedback, render_result, render_story_reaction
-from bot.session import (RunState, apply_answer, apply_next, classify, compute_result,
-                         is_complete, new_run, total_questions)
+from bot.session import (RunState, answer_value, apply_answer, apply_next, classify,
+                         compute_result, is_complete, new_run, total_questions)
 
 log = logging.getLogger(__name__)
 
@@ -110,7 +110,9 @@ async def on_answer(callback: CallbackQuery, callback_data: AnswerCB, state: FSM
     if verdict == "duplicate":
         await safe_answer(callback)
         return
-    run = apply_answer(run, callback_data.opt)
+    # pure lookup (no await): career stores the direction key, story the trait key
+    value = answer_value(content, run.module, run.index, callback_data.opt)
+    run = apply_answer(run, value)
     complete = await _write_run(state, content, run)
     # --- state written; I/O from here on ---
     await safe_answer(callback)  # answer first, so a failing edit/DB call can't leave a spinner

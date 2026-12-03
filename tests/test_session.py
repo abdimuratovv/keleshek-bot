@@ -1,6 +1,6 @@
 from bot.keyboards import AnswerCB, NextCB, MenuCB
-from bot.session import (RunState, apply_answer, apply_next, classify, compute_result,
-                         is_complete, new_run, option_letter, total_questions)
+from bot.session import (RunState, answer_value, apply_answer, apply_next, classify,
+                         compute_result, is_complete, new_run, option_letter, total_questions)
 
 
 def test_duplicate_tap_is_ignored():
@@ -130,3 +130,15 @@ def test_compute_result_story(real_content):
     key, score, details = compute_result(real_content, s)
     assert key == "leader" and score == 3
     assert details["secondary"] is None and details["scores"]["creator"] == 2
+
+
+def test_answer_value_maps_option_index(real_content):
+    c = real_content
+    career_q = c.career.questions[2]
+    story_s = c.story.scenes[3]
+    for opt, o in enumerate(career_q.options):
+        assert answer_value(c, "career", 2, opt) == o.direction
+    for opt, o in enumerate(story_s.options):
+        assert answer_value(c, "story", 3, opt) == o.trait
+    assert answer_value(c, "confidence", 4, 2) == 2
+    assert answer_value(c, "quiz", 5, 3) == 3
