@@ -1,0 +1,330 @@
+{
+  "title": "Career",
+  "intro": "Intro",
+  "directions": {
+    "languages": {
+      "name": "Name languages",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    },
+    "mobilography": {
+      "name": "Name mobilography",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    },
+    "confectionery": {
+      "name": "Name confectionery",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    },
+    "advertising": {
+      "name": "Name advertising",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    },
+    "ai": {
+      "name": "Name ai",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    },
+    "business": {
+      "name": "Name business",
+      "description": "D",
+      "strengths": "S",
+      "steps": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "inspiration": "I"
+    }
+  },
+  "wide": {
+    "title": "Wide",
+    "text": "Wide text"
+  },
+  "questions": [
+    {
+      "text": "Q1",
+      "options": [
+        {
+          "text": "Q1O1",
+          "direction": "languages"
+        },
+        {
+          "text": "Q1O2",
+          "direction": "mobilography"
+        },
+        {
+          "text": "Q1O3",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q1O4",
+          "direction": "advertising"
+        }
+      ]
+    },
+    {
+      "text": "Q2",
+      "options": [
+        {
+          "text": "Q2O1",
+          "direction": "ai"
+        },
+        {
+          "text": "Q2O2",
+          "direction": "business"
+        },
+        {
+          "text": "Q2O3",
+          "direction": "languages"
+        },
+        {
+          "text": "Q2O4",
+          "direction": "mobilography"
+        }
+      ]
+    },
+    {
+      "text": "Q3",
+      "options": [
+        {
+          "text": "Q3O1",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q3O2",
+          "direction": "advertising"
+        },
+        {
+          "text": "Q3O3",
+          "direction": "ai"
+        },
+        {
+          "text": "Q3O4",
+          "direction": "business"
+        }
+      ]
+    },
+    {
+      "text": "Q4",
+      "options": [
+        {
+          "text": "Q4O1",
+          "direction": "languages"
+        },
+        {
+          "text": "Q4O2",
+          "direction": "mobilography"
+        },
+        {
+          "text": "Q4O3",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q4O4",
+          "direction": "advertising"
+        }
+      ]
+    },
+    {
+      "text": "Q5",
+      "options": [
+        {
+          "text": "Q5O1",
+          "direction": "ai"
+        },
+        {
+          "text": "Q5O2",
+          "direction": "business"
+        },
+        {
+          "text": "Q5O3",
+          "direction": "languages"
+        },
+        {
+          "text": "Q5O4",
+          "direction": "mobilography"
+        }
+      ]
+    },
+    {
+      "text": "Q6",
+      "options": [
+        {
+          "text": "Q6O1",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q6O2",
+          "direction": "advertising"
+        },
+        {
+          "text": "Q6O3",
+          "direction": "ai"
+        },
+        {
+          "text": "Q6O4",
+          "direction": "business"
+        }
+      ]
+    },
+    {
+      "text": "Q7",
+      "options": [
+        {
+          "text": "Q7O1",
+          "direction": "languages"
+        },
+        {
+          "text": "Q7O2",
+          "direction": "mobilography"
+        },
+        {
+          "text": "Q7O3",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q7O4",
+          "direction": "advertising"
+        }
+      ]
+    },
+    {
+      "text": "Q8",
+      "options": [
+        {
+          "text": "Q8O1",
+          "direction": "ai"
+        },
+        {
+          "text": "Q8O2",
+          "direction": "business"
+        },
+        {
+          "text": "Q8O3",
+          "direction": "languages"
+        },
+        {
+          "text": "Q8O4",
+          "direction": "mobilography"
+        }
+      ]
+    },
+    {
+      "text": "Q9",
+      "options": [
+        {
+          "text": "Q9O1",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q9O2",
+          "direction": "advertising"
+        },
+        {
+          "text": "Q9O3",
+          "direction": "ai"
+        },
+        {
+          "text": "Q9O4",
+          "direction": "business"
+        }
+      ]
+    },
+    {
+      "text": "Q10",
+      "options": [
+        {
+          "text": "Q10O1",
+          "direction": "languages"
+        },
+        {
+          "text": "Q10O2",
+          "direction": "mobilography"
+        },
+        {
+          "text": "Q10O3",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q10O4",
+          "direction": "advertising"
+        }
+      ]
+    },
+    {
+      "text": "Q11",
+      "options": [
+        {
+          "text": "Q11O1",
+          "direction": "ai"
+        },
+        {
+          "text": "Q11O2",
+          "direction": "business"
+        },
+        {
+          "text": "Q11O3",
+          "direction": "languages"
+        },
+        {
+          "text": "Q11O4",
+          "direction": "mobilography"
+        }
+      ]
+    },
+    {
+      "text": "Q12",
+      "options": [
+        {
+          "text": "Q12O1",
+          "direction": "confectionery"
+        },
+        {
+          "text": "Q12O2",
+          "direction": "advertising"
+        },
+        {
+          "text": "Q12O3",
+          "direction": "ai"
+        },
+        {
+          "text": "Q12O4",
+          "direction": "business"
+        }
+      ]
+    }
+  ]
+}

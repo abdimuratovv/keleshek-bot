@@ -1,0 +1,182 @@
+{
+  "title": "Story",
+  "intro": "Intro",
+  "traits": {
+    "leader": {
+      "name": "Name leader",
+      "description": "D",
+      "directions": [
+        "languages",
+        "mobilography"
+      ],
+      "tips": [
+        "Tip 1",
+        "Tip 2"
+      ]
+    },
+    "creator": {
+      "name": "Name creator",
+      "description": "D",
+      "directions": [
+        "mobilography",
+        "confectionery"
+      ],
+      "tips": [
+        "Tip 1",
+        "Tip 2"
+      ]
+    },
+    "researcher": {
+      "name": "Name researcher",
+      "description": "D",
+      "directions": [
+        "confectionery",
+        "advertising"
+      ],
+      "tips": [
+        "Tip 1",
+        "Tip 2"
+      ]
+    },
+    "helper": {
+      "name": "Name helper",
+      "description": "D",
+      "directions": [
+        "advertising",
+        "ai"
+      ],
+      "tips": [
+        "Tip 1",
+        "Tip 2"
+      ]
+    }
+  },
+  "trait_order": [
+    "leader",
+    "creator",
+    "researcher",
+    "helper"
+  ],
+  "scenes": [
+    {
+      "text": "Scene 1",
+      "options": [
+        {
+          "text": "Sc1O1",
+          "trait": "leader",
+          "reaction": "R11"
+        },
+        {
+          "text": "Sc1O2",
+          "trait": "creator",
+          "reaction": "R12"
+        },
+        {
+          "text": "Sc1O3",
+          "trait": "researcher",
+          "reaction": "R13"
+        }
+      ]
+    },
+    {
+      "text": "Scene 2",
+      "options": [
+        {
+          "text": "Sc2O1",
+          "trait": "helper",
+          "reaction": "R21"
+        },
+        {
+          "text": "Sc2O2",
+          "trait": "leader",
+          "reaction": "R22"
+        },
+        {
+          "text": "Sc2O3",
+          "trait": "creator",
+          "reaction": "R23"
+        }
+      ]
+    },
+    {
+      "text": "Scene 3",
+      "options": [
+        {
+          "text": "Sc3O1",
+          "trait": "researcher",
+          "reaction": "R31"
+        },
+        {
+          "text": "Sc3O2",
+          "trait": "helper",
+          "reaction": "R32"
+        },
+        {
+          "text": "Sc3O3",
+          "trait": "leader",
+          "reaction": "R33"
+        }
+      ]
+    },
+    {
+      "text": "Scene 4",
+      "options": [
+        {
+          "text": "Sc4O1",
+          "trait": "creator",
+          "reaction": "R41"
+        },
+        {
+          "text": "Sc4O2",
+          "trait": "researcher",
+          "reaction": "R42"
+        },
+        {
+          "text": "Sc4O3",
+          "trait": "helper",
+          "reaction": "R43"
+        }
+      ]
+    },
+    {
+      "text": "Scene 5",
+      "options": [
+        {
+          "text": "Sc5O1",
+          "trait": "leader",
+          "reaction": "R51"
+        },
+        {
+          "text": "Sc5O2",
+          "trait": "creator",
+          "reaction": "R52"
+        },
+        {
+          "text": "Sc5O3",
+          "trait": "researcher",
+          "reaction": "R53"
+        }
+      ]
+    },
+    {
+      "text": "Scene 6",
+      "options": [
+        {
+          "text": "Sc6O1",
+          "trait": "helper",
+          "reaction": "R61"
+        },
+        {
+          "text": "Sc6O2",
+          "trait": "leader",
+          "reaction": "R62"
+        },
+        {
+          "text": "Sc6O3",
+          "trait": "creator",
+          "reaction": "R63"
+        }
+      ]
+    }
+  ]
+}

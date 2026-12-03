@@ -1,0 +1,139 @@
+{
+  "title": "Quiz",
+  "intro": "Intro",
+  "questions": [
+    {
+      "text": "Q1",
+      "options": [
+        "A1a",
+        "A1b",
+        "A1c",
+        "A1d"
+      ],
+      "correct": 0,
+      "explanation": "E1"
+    },
+    {
+      "text": "Q2",
+      "options": [
+        "A2a",
+        "A2b",
+        "A2c",
+        "A2d"
+      ],
+      "correct": 1,
+      "explanation": "E2"
+    },
+    {
+      "text": "Q3",
+      "options": [
+        "A3a",
+        "A3b",
+        "A3c",
+        "A3d"
+      ],
+      "correct": 2,
+      "explanation": "E3"
+    },
+    {
+      "text": "Q4",
+      "options": [
+        "A4a",
+        "A4b",
+        "A4c",
+        "A4d"
+      ],
+      "correct": 3,
+      "explanation": "E4"
+    },
+    {
+      "text": "Q5",
+      "options": [
+        "A5a",
+        "A5b",
+        "A5c",
+        "A5d"
+      ],
+      "correct": 0,
+      "explanation": "E5"
+    },
+    {
+      "text": "Q6",
+      "options": [
+        "A6a",
+        "A6b",
+        "A6c",
+        "A6d"
+      ],
+      "correct": 1,
+      "explanation": "E6"
+    },
+    {
+      "text": "Q7",
+      "options": [
+        "A7a",
+        "A7b",
+        "A7c",
+        "A7d"
+      ],
+      "correct": 2,
+      "explanation": "E7"
+    },
+    {
+      "text": "Q8",
+      "options": [
+        "A8a",
+        "A8b",
+        "A8c",
+        "A8d"
+      ],
+      "correct": 3,
+      "explanation": "E8"
+    },
+    {
+      "text": "Q9",
+      "options": [
+        "A9a",
+        "A9b",
+        "A9c",
+        "A9d"
+      ],
+      "correct": 0,
+      "explanation": "E9"
+    },
+    {
+      "text": "Q10",
+      "options": [
+        "A10a",
+        "A10b",
+        "A10c",
+        "A10d"
+      ],
+      "correct": 1,
+      "explanation": "E10"
+    }
+  ],
+  "levels": [
+    {
+      "key": "quiz_low",
+      "min": 0,
+      "max": 4,
+      "title": "T quiz_low",
+      "text": "X quiz_low"
+    },
+    {
+      "key": "quiz_mid",
+      "min": 5,
+      "max": 7,
+      "title": "T quiz_mid",
+      "text": "X quiz_mid"
+    },
+    {
+      "key": "quiz_high",
+      "min": 8,
+      "max": 10,
+      "title": "T quiz_high",
+      "text": "X quiz_high"
+    }
+  ]
+}

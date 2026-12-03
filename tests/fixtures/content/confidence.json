@@ -1,0 +1,103 @@
+{
+  "title": "Confidence",
+  "intro": "Intro",
+  "disclaimer": "Not a diagnosis",
+  "scale": [
+    {
+      "label": "Strongly agree",
+      "value": 4
+    },
+    {
+      "label": "Agree",
+      "value": 3
+    },
+    {
+      "label": "Disagree",
+      "value": 2
+    },
+    {
+      "label": "Strongly disagree",
+      "value": 1
+    }
+  ],
+  "statements": [
+    {
+      "text": "S1",
+      "reverse": false
+    },
+    {
+      "text": "S2",
+      "reverse": true
+    },
+    {
+      "text": "S3",
+      "reverse": false
+    },
+    {
+      "text": "S4",
+      "reverse": true
+    },
+    {
+      "text": "S5",
+      "reverse": false
+    },
+    {
+      "text": "S6",
+      "reverse": false
+    },
+    {
+      "text": "S7",
+      "reverse": true
+    },
+    {
+      "text": "S8",
+      "reverse": false
+    },
+    {
+      "text": "S9",
+      "reverse": true
+    },
+    {
+      "text": "S10",
+      "reverse": false
+    }
+  ],
+  "levels": [
+    {
+      "key": "level_1",
+      "min": 10,
+      "max": 22,
+      "title": "T level_1",
+      "text": "X level_1",
+      "tips": [
+        "Tip 1",
+        "Tip 2",
+        "Tip 3"
+      ]
+    },
+    {
+      "key": "level_2",
+      "min": 23,
+      "max": 31,
+      "title": "T level_2",
+      "text": "X level_2",
+      "tips": [
+        "Tip 1",
+        "Tip 2",
+        "Tip 3"
+      ]
+    },
+    {
+      "key": "level_3",
+      "min": 32,
+      "max": 40,
+      "title": "T level_3",
+      "text": "X level_3",
+      "tips": [
+        "Tip 1",
+        "Tip 2",
+        "Tip 3"
+      ]
+    }
+  ]
+}
