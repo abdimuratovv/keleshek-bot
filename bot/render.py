@@ -141,14 +141,19 @@ def render_result(content: Content, module: str, result_key: str, score: int | N
 
 
 def result_title(content: Content, module: str, result_key: str) -> str:
-    """Plain (unescaped) result name; escape at the point of use."""
+    """Plain (unescaped) result name; escape at the point of use. A key that is no longer in
+    the content (renamed after attempts were stored) is shown as is instead of failing."""
     if module == "career":
         if result_key == "wide":
             return content.career.wide.title
-        return ", ".join(content.career.directions[k].name for k in result_key.split("+"))
+        directions = content.career.directions
+        return ", ".join(directions[k].name if k in directions else k
+                         for k in result_key.split("+"))
     if module == "story":
-        return content.story.traits[result_key].name
-    return next(lv.title for lv in content.module(module).levels if lv.key == result_key)
+        trait = content.story.traits.get(result_key)
+        return trait.name if trait else result_key
+    return next((lv.title for lv in content.module(module).levels if lv.key == result_key),
+                result_key)
 
 
 def _score_text(content: Content, module: str, score: int | None) -> str | None:

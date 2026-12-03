@@ -332,3 +332,29 @@ async def test_confidence_flow_stores_level_and_total(harness):
     (a,) = await h.repo.all_attempts()
     assert (a.module, a.result_key, a.score) == ("confidence", "level_2", 28)
     assert a.details == {"answers": [0] * 10, "total": 28}
+
+
+class DownRepo:
+    """A repo whose database is unreachable (e.g. a paused Supabase project)."""
+
+    def __getattr__(self, name):
+        async def fail(*args, **kwargs):
+            raise ConnectionRefusedError("database is down")
+        return fail
+
+
+async def test_db_down_still_answers_callback(real_content, caplog):
+    h = Harness(DownRepo(), real_content, {ADMIN_ID})
+    await h.press(MenuCB(action="career"))  # IsRegistered raises before any handler
+    assert [type(c) for c in h.session.calls] == [AnswerCallbackQuery]  # no endless spinner
+    assert not h.last(AnswerCallbackQuery).show_alert
+    assert any(r.exc_info and isinstance(r.exc_info[1], ConnectionRefusedError)
+               for r in caplog.records)
+
+
+async def test_db_down_on_message_is_logged_not_raised(real_content, caplog):
+    h = Harness(DownRepo(), real_content, {ADMIN_ID})
+    await h.text("/menu")
+    assert h.session.calls == []
+    assert any(r.exc_info and isinstance(r.exc_info[1], ConnectionRefusedError)
+               for r in caplog.records)

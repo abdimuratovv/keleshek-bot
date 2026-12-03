@@ -5,7 +5,7 @@ from html import escape
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Filter
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
+from aiogram.types import CallbackQuery, ErrorEvent, InlineKeyboardMarkup, Message
 
 from bot.config import Settings
 from bot.content import Content
@@ -66,6 +66,15 @@ async def safe_answer(callback: CallbackQuery, *args, **kwargs) -> None:
         await callback.answer(*args, **kwargs)
     except TelegramBadRequest as e:
         log.info("answerCallbackQuery failed: %s", e.message)
+
+
+async def on_error(event: ErrorEvent) -> None:
+    """Last resort for any exception (e.g. the DB is down and IsRegistered raised before a
+    handler ran): log it and stop the button's loading spinner so the bot doesn't look
+    frozen. Returning marks the error as handled."""
+    log.error("unhandled error in update %s", event.update.update_id, exc_info=event.exception)
+    if event.update.callback_query is not None:
+        await safe_answer(event.update.callback_query)
 
 
 async def show(callback: CallbackQuery, text: str, kb: InlineKeyboardMarkup | None) -> None:

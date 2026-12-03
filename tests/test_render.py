@@ -153,6 +153,22 @@ def test_result_title_tie(real_content):
     assert result_title(c, "career", "wide") == c.career.wide.title
 
 
+def test_result_title_unknown_key_falls_back_to_raw_key(real_content):
+    # a key renamed in content after attempts were stored must not break results/Excel
+    c = real_content
+    assert result_title(c, "confidence", "level_9") == "level_9"
+    assert result_title(c, "quiz", "quiz_old") == "quiz_old"
+    assert result_title(c, "story", "dreamer") == "dreamer"
+    assert result_title(c, "career", "robotics") == "robotics"
+    assert result_title(c, "career", "ai+robotics") == f"{c.career.directions['ai'].name}, robotics"
+
+
+def test_my_results_with_unknown_keys(real_content):
+    text = render_my_results(real_content, {"quiz": _attempt("quiz", "quiz_<old>", 6),
+                                            "story": _attempt("story", "dreamer", 3)})
+    assert "quiz_&lt;old&gt;" in text and "dreamer" in text
+
+
 def test_quiz_feedback(real_content):
     q = real_content.quiz.questions[0]
     ok = render_quiz_feedback(real_content, 0, q.correct)
