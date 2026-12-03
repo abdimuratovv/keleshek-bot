@@ -10,6 +10,7 @@ Bot ishga tushganda barcha fayllar tekshiriladi (validatsiya). Xato bo'lsa, bot 
 - Matnlar **oddiy matn**: HTML teglar (`<b>` va h.k.) yozmang — bot ularni o'zi qo'yadi va matnni ekranlaydi.
 - Yangi qator — `\n`.
 - `{...}` jingalak qavslar faqat `texts.json` dagi belgilangan o'rinlarda (masalan, `{first_name}`) ishlatiladi; boshqa joyda jingalak qavs yozmang.
+  - Har bir kalitda faqat quyidagi jadvalda ko'rsatilgan o'zgaruvchilar bo'lishi mumkin, oddiy `{nom}` ko'rinishida. Notanish nom (`{ism}`), raqamli yoki bo'sh qavs (`{0}`, `{}`), `{first_name.upper}`, `{count:>3}` kabi yozuvlar validatsiyadan o'tmaydi.
 - Murojaat: ro'yxatdan o'tish matnlari (`welcome`, `ask_first_name`, `ask_last_name`, `invalid_name`, `registered`, `welcome_back`) — hurmat shaklida ("siz"); qolgan barcha matnlar — iliq "sen" shaklida.
 - Bitta xabar matni 3500 belgidan oshmasligi kerak (Telegram chegarasi 4096).
 
@@ -31,6 +32,8 @@ Oddiy `"kalit": "matn"` lug'ati. Barcha kalitlar majburiy. Ba'zi matnlarda o'zga
 | `taken_at` | `{date}` | natija sanasi |
 | `about` | — | "Bot haqqında" |
 | `scores_title` | — | yo'nalish testida ballar diagrammasi sarlavhasi |
+| `primary_trait` | — | hikoya-o'yin natijasi: asosiy xislat nomidan oldingi sarlavha ("Seniń kúshli tárepiń:") |
+| `trait_directions` | — | hikoya-o'yin natijasi: xislatga mos yo'nalishlar ro'yxati sarlavhasi |
 | `secondary_trait` | — | hikoya-o'yinda qo'shimcha xislat |
 | `cmd_start_desc`, `cmd_menu_desc` | — | Telegram buyruqlari tavsifi |
 | `admin_summary_title`, `admin_no_results`, `admin_file_caption` | — | admin hisoboti |
@@ -39,6 +42,11 @@ Oddiy `"kalit": "matn"` lug'ati. Barcha kalitlar majburiy. Ba'zi matnlarda o'zga
 | `admin_career_line` | `{name}`, `{count}` | admin: yo'nalish natijalari |
 | `admin_quiz_avg` | `{avg}` | admin: viktorina o'rtacha balli |
 | `admin_confidence_line` | `{title}`, `{count}` | admin: o'ziga ishonch darajalari |
+| `xlsx_sheet_users`, `xlsx_sheet_career`, `xlsx_sheet_confidence`, `xlsx_sheet_quiz`, `xlsx_sheet_story` | — | admin Excel faylidagi varaqlar (sheet) nomlari: foydalanuvchilar va 4 ta modul |
+| `xlsx_col_first_name`, `xlsx_col_last_name`, `xlsx_col_username`, `xlsx_col_registered`, `xlsx_col_modules` | — | Excel: "foydalanuvchilar" varag'i ustun sarlavhalari (ism, familiya, username, ro'yxatdan o'tgan sana, topshirilgan modullar soni) |
+| `xlsx_col_datetime`, `xlsx_col_result`, `xlsx_col_score` | — | Excel: modul varaqlari ustun sarlavhalari (sana-vaqt, natija, ball); yo'nalish/xislat ustunlari nomi `career.json`/`story.json` dagi `name` dan olinadi |
+
+Excel varaq nomlari (`xlsx_sheet_*`) uchun qo'shimcha qoida: **31 belgidan oshmasin** va `[ ] : * ? / \` belgilarini o'z ichiga olmasin (Excel cheklovi).
 
 ## `career.json` — "Saǵan qaysı jónelis say?" (kasbiy yo'nalish testi)
 
@@ -82,10 +90,10 @@ Oddiy `"kalit": "matn"` lug'ati. Barcha kalitlar majburiy. Ba'zi matnlarda o'zga
 Loyiha papkasida:
 
 ```
-.venv/Scripts/python -m pytest tests/test_real_content.py
+.venv/Scripts/python -m pytest tests/test_real_content.py tests/test_render.py
 ```
 
-Barcha testlar `passed` bo'lsa, kontent to'g'ri. Xato bo'lsa, chiqqan xabarda qaysi fayl va qaysi joy (masalan `quiz.json: questions[3].correct`) noto'g'ri ekani yoziladi.
+`test_real_content.py` kontent tuzilishini, `test_render.py` esa tayyor xabarlar (kirish matni bilan birinchi savol, natijalar) Telegram chegarasiga sig'ishini tekshiradi. Barcha testlar `passed` bo'lsa, kontent to'g'ri. Xato bo'lsa, chiqqan xabarda qaysi fayl va qaysi joy (masalan `quiz.json: questions[3].correct`) noto'g'ri ekani yoziladi.
 
 ## Viktorina manbalari
 
