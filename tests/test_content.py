@@ -248,3 +248,61 @@ def test_all_errors_collected_together(tmp_path):
     assert len(exc.value.errors) == 2
     assert any(e.startswith("quiz.json:") for e in exc.value.errors)
     assert any(e.startswith("texts.json: about:") for e in exc.value.errors)
+
+
+@pytest.mark.parametrize("value, reason", [
+    ("Raxmet, {first_name}! {nick}", r"unknown placeholder \{nick\}"),
+    ("Raxmet, {first_name}! {}", r"positional placeholder"),
+    ("Raxmet, {first_name}! {0}", r"positional placeholder"),
+    ("Raxmet, {first_name.upper}!", r"placeholder must be a plain \{name\}"),
+    ("Raxmet, {first_name[0]}!", r"placeholder must be a plain \{name\}"),
+    ("Raxmet, {first_name!r}!", r"placeholder must be a plain \{name\}"),
+    ("Raxmet, {first_name:>10}!", r"placeholder must be a plain \{name\}"),
+])
+def test_bad_placeholder_rejected(broken, value, reason):
+    def bad(d):
+        d["registered"] = value
+
+    with pytest.raises(ContentError, match=rf"texts.json: registered: {reason}"):
+        broken("texts.json", bad)
+
+
+def test_placeholder_in_text_without_placeholders_rejected(broken):
+    def bad(d):
+        d["about"] = "Bot {name}"
+
+    with pytest.raises(ContentError, match=r"texts.json: about: unknown placeholder \{name\}"):
+        broken("texts.json", bad)
+
+
+def test_unbalanced_brace_rejected(broken):
+    def bad(d):
+        d["registered"] = "Raxmet, {first_name"
+
+    with pytest.raises(ContentError, match=r"texts.json: registered: invalid format string"):
+        broken("texts.json", bad)
+
+
+def test_sheet_name_too_long(broken):
+    def bad(d):
+        d["xlsx_sheet_quiz"] = "V" * 32
+
+    with pytest.raises(ContentError,
+                       match=r"texts.json: xlsx_sheet_quiz: Excel sheet name is 32 characters, "
+                             r"limit 31"):
+        broken("texts.json", bad)
+
+
+@pytest.mark.parametrize("char", list("[]:*?/\\"))
+def test_sheet_name_forbidden_character(broken, char):
+    def bad(d):
+        d["xlsx_sheet_users"] = f"Paydalanıwshılar {char}"
+
+    with pytest.raises(ContentError,
+                       match=r"texts.json: xlsx_sheet_users: Excel sheet name must not contain"):
+        broken("texts.json", bad)
+
+
+def test_sheet_name_at_limit_is_ok(broken):
+    c = broken("texts.json", lambda d: d.update(xlsx_sheet_story="S" * 31))
+    assert c.texts["xlsx_sheet_story"] == "S" * 31

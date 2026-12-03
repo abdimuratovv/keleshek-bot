@@ -16,6 +16,8 @@ TRAITS = ("leader", "creator", "researcher", "helper")
 MODULE_IDS = ("career", "confidence", "quiz", "story")
 
 MAX_MESSAGE_CHARS = 3500
+EXCEL_SHEET_NAME_MAX = 31
+EXCEL_SHEET_FORBIDDEN = "[]:*?/\\"
 
 CAREER_QUESTIONS = 12
 CAREER_OPTIONS = 4
@@ -346,15 +348,45 @@ def _parse_texts(ctx: _Ctx, raw: Any) -> dict[str, str]:
         if not isinstance(value, str) or not value.strip():
             ctx.err(key, "must be a non-empty string")
             continue
-        try:
-            found = {name.split(".")[0].split("[")[0]
-                     for _, name, _, _ in Formatter().parse(value) if name is not None}
-        except ValueError as e:
-            ctx.err(key, f"invalid format string: {e}")
+        found = _check_placeholders(ctx, key, value, placeholders)
+        if found is None:
             continue
         for name in sorted(placeholders - found):
             ctx.err(key, f"missing placeholder {{{name}}}")
+        if key.startswith("xlsx_sheet_"):
+            _check_sheet_name(ctx, key, value)
     return {k: v for k, v in d.items() if isinstance(v, str)}
+
+
+def _check_placeholders(ctx: _Ctx, key: str, value: str, allowed: set[str]) -> set[str] | None:
+    """Every placeholder must be a plain ``{name}`` from ``allowed`` (anything else fails at
+    ``str.format`` time). Returns the names found, or None if the string can't be parsed."""
+    try:
+        fields = [(name, spec, conv) for _, name, spec, conv in Formatter().parse(value)
+                  if name is not None]
+    except ValueError as e:
+        ctx.err(key, f"invalid format string: {e}")
+        return None
+    found = set()
+    for name, spec, conv in fields:
+        if name == "" or name.isdigit():
+            ctx.err(key, "positional placeholder {} is not allowed; use a named one")
+        elif not name.isidentifier() or spec or conv:
+            ctx.err(key, f"placeholder must be a plain {{name}}, got {{{name}"
+                         f"{'!' + conv if conv else ''}{':' + spec if spec else ''}}}")
+        elif name not in allowed:
+            ctx.err(key, f"unknown placeholder {{{name}}}")
+        else:
+            found.add(name)
+    return found
+
+
+def _check_sheet_name(ctx: _Ctx, key: str, value: str) -> None:
+    if len(value) > EXCEL_SHEET_NAME_MAX:
+        ctx.err(key, f"Excel sheet name is {len(value)} characters, limit {EXCEL_SHEET_NAME_MAX}")
+    bad = sorted({c for c in value if c in EXCEL_SHEET_FORBIDDEN})
+    if bad:
+        ctx.err(key, f"Excel sheet name must not contain {' '.join(bad)}")
 
 
 def _parse_career(ctx: _Ctx, raw: Any) -> CareerContent:
