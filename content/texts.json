@@ -38,5 +38,18 @@
   "admin_quiz_avg": "🧠 Viktorinanıń ortasha balı: {avg}",
   "admin_confidence_line": "💪 {title}: {count}",
   "admin_no_results": "Ele nátiyje joq.",
-  "admin_file_caption": "📎 Barlıq nátiyjeler Excel faylında"
+  "admin_file_caption": "📎 Barlıq nátiyjeler Excel faylında",
+  "xlsx_sheet_users": "Paydalanıwshılar",
+  "xlsx_sheet_career": "Jónelis testi",
+  "xlsx_sheet_confidence": "Ózińe isenim",
+  "xlsx_sheet_quiz": "Viktorina",
+  "xlsx_sheet_story": "Keleshektegi bir kún",
+  "xlsx_col_first_name": "Atı",
+  "xlsx_col_last_name": "Familiyası",
+  "xlsx_col_username": "Telegram username",
+  "xlsx_col_registered": "Dizimnen ótken sána",
+  "xlsx_col_modules": "Tapsırılǵan modullar",
+  "xlsx_col_datetime": "Sána-waqıt",
+  "xlsx_col_result": "Nátiyje",
+  "xlsx_col_score": "Ball"
 }

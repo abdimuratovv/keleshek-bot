@@ -75,6 +75,19 @@ REQUIRED_TEXTS: dict[str, set[str]] = {
     "admin_confidence_line": {"title", "count"},
     "admin_no_results": set(),
     "admin_file_caption": set(),
+    "xlsx_sheet_users": set(),
+    "xlsx_sheet_career": set(),
+    "xlsx_sheet_confidence": set(),
+    "xlsx_sheet_quiz": set(),
+    "xlsx_sheet_story": set(),
+    "xlsx_col_first_name": set(),
+    "xlsx_col_last_name": set(),
+    "xlsx_col_username": set(),
+    "xlsx_col_registered": set(),
+    "xlsx_col_modules": set(),
+    "xlsx_col_datetime": set(),
+    "xlsx_col_result": set(),
+    "xlsx_col_score": set(),
 }
 
 CONTENT_FILES = ("texts", "career", "confidence", "quiz", "story")
