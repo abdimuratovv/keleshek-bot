@@ -59,6 +59,15 @@ async def send_main_menu_to(callback: CallbackQuery, content: Content) -> None:
     await callback.bot.send_message(callback.from_user.id, text, reply_markup=kb)
 
 
+async def safe_answer(callback: CallbackQuery, *args, **kwargs) -> None:
+    """callback.answer() that never aborts a handler: after a cold start Telegram rejects
+    old queries ("query is too old"), and the edit/save/menu must still happen."""
+    try:
+        await callback.answer(*args, **kwargs)
+    except TelegramBadRequest as e:
+        log.info("answerCallbackQuery failed: %s", e.message)
+
+
 async def show(callback: CallbackQuery, text: str, kb: InlineKeyboardMarkup | None) -> None:
     """Edit the message the button belongs to; send a new one if that is impossible."""
     message = callback.message

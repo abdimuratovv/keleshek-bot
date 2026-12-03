@@ -6,7 +6,8 @@ from aiogram.types import CallbackQuery, Message
 
 from bot.content import MODULE_IDS, Content
 from bot.db import Repo, User
-from bot.handlers.common import IsRegistered, main_menu, send_main_menu, show, txt
+from bot.handlers.common import (IsRegistered, main_menu, safe_answer, send_main_menu, show,
+                                 txt)
 from bot.handlers.modules import start_module
 from bot.handlers.registration import start_registration
 from bot.keyboards import MenuCB, home_kb, my_results_kb
@@ -35,7 +36,7 @@ async def on_menu(callback: CallbackQuery, callback_data: MenuCB, state: FSMCont
     else:  # "home": leaving a module drops the unfinished run
         await state.clear()
         await show(callback, *main_menu(content))
-    await callback.answer()
+    await safe_answer(callback)
 
 
 async def fallback_message(message: Message, state: FSMContext, repo: Repo,
@@ -51,7 +52,7 @@ async def fallback_message(message: Message, state: FSMContext, repo: Repo,
 
 async def fallback_callback(callback: CallbackQuery, state: FSMContext, repo: Repo,
                             content: Content) -> None:
-    await callback.answer()
+    await safe_answer(callback)
     if await repo.get_user(callback.from_user.id) is None:
         await start_registration(callback.bot, callback.from_user.id, state, content)
         return

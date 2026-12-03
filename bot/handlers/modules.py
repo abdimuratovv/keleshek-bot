@@ -8,7 +8,8 @@ from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 
 from bot.content import Content
 from bot.db import Repo
-from bot.handlers.common import IsRegistered, ModuleRun, send_main_menu_to, show, txt
+from bot.handlers.common import (IsRegistered, ModuleRun, safe_answer, send_main_menu_to,
+                                 show, txt)
 from bot.keyboards import AnswerCB, NextCB, letters_kb, next_kb, result_kb, scale_kb
 from bot.render import render_question, render_quiz_feedback, render_result, render_story_reaction
 from bot.session import (RunState, apply_answer, apply_next, classify, compute_result,
@@ -65,7 +66,7 @@ async def start_module(callback: CallbackQuery, state: FSMContext, content: Cont
 
 async def _stale(callback: CallbackQuery, content: Content) -> None:
     # the state has already been cleared by the caller (before any I/O)
-    await callback.answer(content.texts["stale"], show_alert=True)
+    await safe_answer(callback, content.texts["stale"], show_alert=True)
     await send_main_menu_to(callback, content)
 
 
@@ -107,12 +108,12 @@ async def on_answer(callback: CallbackQuery, callback_data: AnswerCB, state: FSM
         await _stale(callback, content)
         return
     if verdict == "duplicate":
-        await callback.answer()
+        await safe_answer(callback)
         return
     run = apply_answer(run, callback_data.opt)
     complete = await _write_run(state, content, run)
     # --- state written; I/O from here on ---
-    await callback.answer()  # answer first, so a failing edit/DB call can't leave a spinner
+    await safe_answer(callback)  # answer first, so a failing edit/DB call can't leave a spinner
     texts, q = content.texts, run.index
     if run.awaiting_next and run.module == "quiz":
         await show(callback, render_quiz_feedback(content, q, callback_data.opt),
@@ -136,12 +137,12 @@ async def on_next(callback: CallbackQuery, callback_data: NextCB, state: FSMCont
         await _stale(callback, content)
         return
     if verdict == "duplicate":
-        await callback.answer()
+        await safe_answer(callback)
         return
     run = apply_next(run)
     complete = await _write_run(state, content, run)
     # --- state written; I/O from here on ---
-    await callback.answer()
+    await safe_answer(callback)
     if complete:
         await _finish(callback, repo, content, run)
     else:

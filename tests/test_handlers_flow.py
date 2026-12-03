@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import pytest
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.base import BaseSession
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendDocument, SendMessage
 from aiogram.types import CallbackQuery, Chat, Message, Update
@@ -14,7 +15,8 @@ from bot.config import Settings
 from bot.db import Repo, init_db, make_engine
 from bot.handlers import build_router
 from bot.handlers.common import ModuleRun, Registration
-from bot.keyboards import AnswerCB, MenuCB, NextCB
+from bot.keyboards import AnswerCB, MenuCB, NextCB, result_kb
+from bot.render import render_result
 
 USER_ID = 42
 ADMIN_ID = 42
@@ -32,10 +34,14 @@ class FakeSession(BaseSession):
     def __init__(self):
         super().__init__()
         self.calls = []
+        self.expired_queries = False  # simulate answers after a cold start
 
     async def make_request(self, bot, method, timeout=None):
         self.calls.append(method)
         if isinstance(method, AnswerCallbackQuery):
+            if self.expired_queries:
+                raise TelegramBadRequest(method, "Bad Request: query is too old and response "
+                                                 "timeout expired or query ID is invalid")
             return True
         return Message(message_id=len(self.calls), date=_now(), chat=CHAT,
                        text=getattr(method, "text", None) or "")
@@ -171,10 +177,12 @@ async def test_double_tap_on_last_answer_is_silent(harness):
     start = h.mark()
     for q in range(10):
         await h.press(AnswerCB(module="confidence", run=run, q=q, opt=0))
+    late = h.mark()
     await h.press(AnswerCB(module="confidence", run=run, q=9, opt=1))  # late tap
     assert len(await h.repo.all_attempts()) == 1
     assert _alerts(h, start) == []
     assert h.calls(SendMessage, start) == []  # no extra main menu
+    assert [type(c) for c in h.session.calls[late:]] == [AnswerCallbackQuery]  # answered
 
 
 async def test_stale_after_restart(harness):
@@ -226,3 +234,35 @@ async def test_non_admin_results_command_shows_menu(harness):
     assert [type(c) for c in h.session.calls[start:]] == [SendMessage]
     assert sent[0].text.startswith("🏠")
     assert h.calls(EditMessageText, start) == []
+
+
+async def test_expired_query_on_stale_tap_still_sends_menu(harness):
+    h = harness
+    await h.register()
+    await h.press(MenuCB(action="career"))
+    run = await h.run_id()
+    h.restart()
+    h.session.expired_queries = True
+    start = h.mark()
+    await h.press(AnswerCB(module="career", run=run, q=0, opt=0))
+    sent = h.calls(SendMessage, start)
+    assert len(sent) == 1 and sent[0].reply_markup is not None  # main menu still sent
+
+
+async def test_expired_query_on_last_next_still_saves_and_shows_result(harness):
+    h = harness
+    await h.register()
+    await h.press(MenuCB(action="quiz"))
+    run = await h.run_id()
+    for q in range(10):
+        await h.press(AnswerCB(module="quiz", run=run, q=q, opt=0))
+        if q < 9:
+            await h.press(NextCB(module="quiz", run=run, q=q))
+    h.session.expired_queries = True
+    await h.press(NextCB(module="quiz", run=run, q=9))
+    attempts = await h.repo.all_attempts()
+    assert len(attempts) == 1
+    a = attempts[0]
+    shown = h.last(EditMessageText)
+    assert shown.text == render_result(h.content, "quiz", a.result_key, a.score, a.details)
+    assert shown.reply_markup == result_kb(h.content.texts, "quiz")
