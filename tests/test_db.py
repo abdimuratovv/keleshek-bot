@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from bot.db import Repo, init_db, make_engine
+from bot.db import Base, Repo, init_db, make_engine, rls_statements
 
 BIG_ID = 7_000_000_001
 T0 = datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc)
@@ -115,3 +115,24 @@ async def test_make_engine_creates_sqlite_parent_dir(tmp_path):
     await init_db(engine)
     assert (tmp_path / "sub" / "dir" / "t.db").exists()
     await engine.dispose()
+
+
+def test_rls_enabled_for_every_table_on_postgres():
+    # Supabase exposes `public` tables to the anon role via its Data API unless RLS is on
+    assert rls_statements("postgresql") == [
+        "ALTER TABLE users ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE attempts ENABLE ROW LEVEL SECURITY",
+    ]
+    assert {t.name for t in Base.metadata.sorted_tables} == {"users", "attempts"}
+
+
+def test_no_rls_statements_for_sqlite():
+    assert rls_statements("sqlite") == []
+
+
+async def test_postgres_engine_dialect_name_matches_rls_check():
+    engine = make_engine("postgresql+asyncpg://u:p@localhost:5432/db")  # no connection made
+    try:
+        assert rls_statements(engine.dialect.name)
+    finally:
+        await engine.dispose()

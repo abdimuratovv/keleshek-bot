@@ -33,7 +33,10 @@ Qoraqalpoq tilidagi Telegram bot (aiogram 3): ism-familiya bilan ro'yxatdan o'ti
 3. Uni `DATABASE_URL` ga qo'ying, `[YOUR-PASSWORD]` o'rniga loyiha parolini yozing.
    - `postgresql://` prefiksi dastur tomonidan avtomatik `postgresql+asyncpg://` ga o'giriladi, qo'lda o'zgartirish shart emas.
    - **Transaction pooler (6543-port) ishlatilmasin** - asyncpg bilan muammo beradi. To'g'ridan-to'g'ri ulanish ham tavsiya etilmaydi (IPv6 talab qilishi mumkin).
+   - Parolda `@ / # : ? %` kabi belgilar bo'lsa, ular URL-kodlangan bo'lishi kerak (masalan `@` -> `%40`, `/` -> `%2F`, `#` -> `%23`, `:` -> `%3A`), aks holda manzil noto'g'ri o'qiladi. Kodlash: `python -c "import urllib.parse; print(urllib.parse.quote('PAROL', safe=''))"`.
 4. Jadvallar bot birinchi marta ishga tushganda o'zi yaratiladi.
+5. **Shaxsiy ma'lumot himoyasi (RLS):** Supabase `public` sxemadagi jadvallarni Data API (PostgREST) orqali `anon` kaliti bilan ochib beradi. Shuning uchun bot ishga tushganda `users` va `attempts` jadvallarida **Row Level Security** ni yoqadi (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`, har safar xavfsiz qayta bajariladi). Policy yo'q - demak `anon`/`authenticated` rollari hech narsa ko'rmaydi; bot jadval egasi sifatida ulanadi va RLS uni cheklamaydi.
+   - Birinchi deploy'dan keyin Supabase dashboard'da **Advisors -> Security Advisor** ni oching va `users`, `attempts` uchun "RLS disabled" ogohlantirishi yo'qligini tekshiring.
 
 ## 3. Render (deploy)
 
