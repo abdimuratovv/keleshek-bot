@@ -1,0 +1,139 @@
+{
+  "title": "🧠 Viktorina",
+  "intro": "Bul viktorinada 10 soraw bar. Sorawlar «Keleshek qızları hám zamanagóy imkaniyatlar» teması boyınsha. Hár sorawdan keyin durıs juwaptı hám qısqasha túsindiriwdi kóreseń. Tabıs! 🍀",
+  "questions": [
+    {
+      "text": "STEM qaysı tarawlardı ańlatadı?",
+      "options": [
+        "Sport, turizm, ekonomika hám medicina",
+        "Ilim, texnologiya, injeneriya hám matematika",
+        "Sociologiya, tariyx, etika hám muzıka",
+        "Statistika, teatr, ekologiya hám menejment"
+      ],
+      "correct": 1,
+      "explanation": "STEM — ilim (Science), texnologiya (Technology), injeneriya (Engineering) hám matematika (Mathematics) tarawları."
+    },
+    {
+      "text": "Búgingi kúnde qızlar ushın IT, STEM pánleri hám shet tillerin úyreniw boyınsha neler jaratılmaqta?",
+      "options": [
+        "Tek ǵana qaǵaz kitaplar",
+        "Tek ǵana sport jarısları",
+        "Hesh qanday imkaniyat jaratılmaǵan",
+        "Keń kólemli stipendiyalar, onlayn kurslar hám grantlar"
+      ],
+      "correct": 3,
+      "explanation": "Qızlar ushın IT, STEM pánleri hám shet tillerin úyreniw boyınsha keń kólemli stipendiyalar, onlayn kurslar hám grantlar jaratılmaqta."
+    },
+    {
+      "text": "Qaysısı qızlar ushın usınılǵan 6 tiykarǵı jónelistiń qatarına kirmeydi?",
+      "options": [
+        "Mobilografiya",
+        "Kondıter tarawı",
+        "Jurnalistika",
+        "Jasalma intellekt"
+      ],
+      "correct": 2,
+      "explanation": "6 tiykarǵı jónelis: shet tillerin úyreniw, mobilografiya, kondıter tarawı, reklama jónelisi, jasalma intellekt hám jeke biznes."
+    },
+    {
+      "text": "Keleshek qızları bilim alıw menen bir qatarda qay jerlerde basshılıq qábiletlerin kórsetip atır?",
+      "options": [
+        "Startap joybarları, biznes hám mámleketlik basqarıw orınlarında",
+        "Tek ǵana úy jumıslarında",
+        "Tek ǵana mektep jarıslarında",
+        "Hesh jerde, olar tek bilim aladı"
+      ],
+      "correct": 0,
+      "explanation": "Keleshek qızları tek bilim alıw menen sheklenbey, startap joybarları, biznes hám mámleketlik basqarıw orınlarında da basshılıq qábiletlerin kórsetip atır."
+    },
+    {
+      "text": "Tálim hám keleshek kásipte hayal-qızlardı qollap-quwatlaw qanday jollar menen ámelge asırıladı?",
+      "options": [
+        "Qızlardı oqıwdan bosatıp, tek úy jumısların úyretiw arqalı",
+        "Kásip tańlawdı keyinge qaldırıp, onlayn oyınlarǵa waqıt ajıratıw arqalı",
+        "STEM-degi belsendilikti arttırıw, grantlar, mentorlıq hám kás-ónerlerge oqıtıw arqalı",
+        "Tek ǵana bayramlar hám kesheler ótkeriw arqalı"
+      ],
+      "correct": 2,
+      "explanation": "Qollap-quwatlaw STEM tarawlarındaǵı belsendilikti arttırıw, arnawlı grantlar ajıratıw, mentorlıq sistemasın jolǵa qoyıw hám zamanagóy kás-ónerlerge oqıtıw arqalı ámelge asırıladı."
+    },
+    {
+      "text": "STEM tarawlarında gender teńligine erisiw neni arttıradı?",
+      "options": [
+        "Mekteptegi úy tapsırmalarınıń sanın",
+        "Jámiyettiń intellektual potencialın",
+        "Telefon oyınlarınıń sanın",
+        "Tek ǵana sport jarıslarınıń sanın"
+      ],
+      "correct": 1,
+      "explanation": "STEM tarawlarında gender teńligine erisiw jámiyettiń intellektual potencialın arttıradı."
+    },
+    {
+      "text": "Bilimlendiriw hám keleshek kásiplerinde hayal-qızlardı qollap-quwatlaw tek ǵana ádalatlılıq principi emes, bálki neniń kepili?",
+      "options": [
+        "Kúndelik hawa rayınıń",
+        "Tek ǵana sport jeńisleriniń",
+        "Moda ózgerisleriniń",
+        "Turaqlı rawajlanıwdıń hám innovaciyalıq ósiwdiń"
+      ],
+      "correct": 3,
+      "explanation": "Hayal-qızlardı qollap-quwatlaw — turaqlı rawajlanıwdıń hám innovaciyalıq ósiwdiń kepili."
+    },
+    {
+      "text": "Hayal-qızlardıń keleshek kásiplerindegi belsendiligi miynet bazarında nege járdem beredi?",
+      "options": [
+        "Kadrlar jetispewshiligin saplastırıwǵa",
+        "Jumıs orınların azaytıwǵa",
+        "Kásiplerdiń sanın kemeytiwge",
+        "Bilimniń áhmiyetin tómenletiwge"
+      ],
+      "correct": 0,
+      "explanation": "Hayal-qızlardıń keleshek kásiplerindegi belsendiligi miynet bazarında kadrlar jetispewshiligin saplastırıwǵa járdem beredi."
+    },
+    {
+      "text": "Hayal-qızlardıń kásiptegi belsendiligi mámlekettiń qaysı kórsetkishiniń ósiwine úlken úles qosadı?",
+      "options": [
+        "Jıllıq hawa temperaturasınıń",
+        "Jalpı ishki óniminiń (JÍÓ)",
+        "Mektep tátilleriniń uzınlıǵınıń",
+        "Kósheler sanınıń"
+      ],
+      "correct": 1,
+      "explanation": "Hayal-qızlardıń belsendiligi mámleket Jalpı ishki óniminiń (JÍÓ) ósiwine úlken úles qosadı."
+    },
+    {
+      "text": "Zamanagóy bilimlerdi iyelew qızlardıń keleshekte qanday tulǵa bolıp jetilisiwin támiyinleydi?",
+      "options": [
+        "Basqalarǵa tolıq ǵárezli",
+        "Jańalıqtan qorqatuǵın",
+        "Ǵárezsiz, básekige shıdamlı hám ruwxıy rawajlanǵan",
+        "Óz pikiri joq hám tek basqalardı kútetuǵın"
+      ],
+      "correct": 2,
+      "explanation": "Zamanagóy bilimlerdi iyelew qızlardıń ǵárezsiz, básekige shıdamlı hám ruwxıy rawajlanǵan tulǵa bolıp jetilisiwin támiyinleydi."
+    }
+  ],
+  "levels": [
+    {
+      "key": "quiz_low",
+      "min": 0,
+      "max": 4,
+      "title": "Jaqsı baslama! 🌱",
+      "text": "Sen tema menen tanısıwdı basladıń — bul eń áhmiyetli qádem. Túsindiriwlerdi jáne bir ret oqıp shıq hám viktorinanı qaytadan tapsırıp kór: ekinshi ret nátiyjeń jaqsıraq bolıwı múmkin!"
+    },
+    {
+      "key": "quiz_mid",
+      "min": 5,
+      "max": 7,
+      "title": "Jaqsı nátiyje! 👍",
+      "text": "Sen temanıń kóp bólimin jaqsı bileseń. Qáte ketken sorawlardıń túsindiriwine qarap shıq — sonda bilimiń jáne de tolıq boladı."
+    },
+    {
+      "key": "quiz_high",
+      "min": 8,
+      "max": 10,
+      "title": "Ájayıp bilim! 🏆",
+      "text": "Sen zamanagóy imkaniyatlar hám qızlardıń keleshek kásipleri haqqında kóp nárse bileseń. Bul bilimińdi doslarıń menen de bólis — olarǵa da paydalı boladı!"
+    }
+  ]
+}

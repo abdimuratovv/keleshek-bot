@@ -1,0 +1,93 @@
+{
+  "title": "🎮 Keleshektegi bir kún",
+  "intro": "Kóz aldıńa keltir: on jıl ótti, hám sen óz armanıńdaǵı kásipte islep atırsań. Búgin seni qızıqlı kún kútip tur. Kún dawamında 6 jaǵdayda tańlaw jasaysań — durıs yamasa nadurıs juwap joq, tek óziń qalay isleytuǵınıńdı tańla. ✨",
+  "traits": {
+    "leader": {
+      "name": "Basshı (lider)",
+      "description": "Sen juwapkershilikti óz moynıńa alıwdan qorıqpaysań, adamlardı bir maqsetke jıynap, sheshim qabıl ete alasań. Qıyın waqıtta basqalar saǵan súyenedi.",
+      "directions": ["business", "advertising"],
+      "tips": [
+        "Mektepte bir kishi joybardı yamasa ilajdı basqarıwdı óz moynıńa al.",
+        "Jaqsı basshı tek buyrıq bermeydi, tıńlaydı da — toparıńdaǵı hár kimniń pikirin sora."
+      ]
+    },
+    "creator": {
+      "name": "Dóretiwshi",
+      "description": "Seniń ideyalarıń kóp hám sen ádettegi nárselerge jańasha qaray alasań. Sen dúnyanı reńler, súwretler hám jańa formalar arqalı kóreseń.",
+      "directions": ["mobilography", "confectionery", "advertising"],
+      "tips": [
+        "Ideyalarıń ushın arnawlı dápter ashıp, olardı hár kúni jazıp bar.",
+        "Hápte sayın bir kishi dóretiwshilik jumıs isle: súwret, video yamasa óz receptiń."
+      ]
+    },
+    "researcher": {
+      "name": "Izertlewshi",
+      "description": "Saǵan «Nege?» hám «Qalay?» degen sorawlar qızıq. Sen máseleniń tiykarına shekem jetip, dálillerge súyenip sheshim qabıl eteseń.",
+      "directions": ["ai", "languages"],
+      "tips": [
+        "Qızıqtırǵan bir temanı tańlap, ol haqqında bir hápte boyı hár kúni bir jańa nárse úyren.",
+        "Matematika hám informatika sıyaqlı STEM pánlerine ayrıqsha dıqqat ber."
+      ]
+    },
+    "helper": {
+      "name": "Járdemshi (jámáát adamı)",
+      "description": "Sen adamlardı jaqsı túsineseń, olardı tıńlay alasań hám komandada hámmeni birlestireseń. Sen bar jerde adamlar ózin qolaylı sezedi.",
+      "directions": ["languages", "confectionery", "business"],
+      "tips": [
+        "Mektepte yamasa máhállede ıqtıyarlı jumısqa qatnasıp kór.",
+        "Basqalarǵa járdem bergende óziń haqqında da umıtpa — óz pikirińdi de ayt."
+      ]
+    }
+  },
+  "trait_order": ["leader", "creator", "researcher", "helper"],
+  "scenes": [
+    {
+      "text": "☀️ Azan. Sen on jıldan keyingi óziń bolıp oyandıń. Búgin áhmiyetli kún. Kúndi neden baslaysań?",
+      "options": [
+        {"text": "Kúnniń rejesin dúzip, eń áhmiyetli úsh isti belgileymen.", "trait": "leader", "reaction": "Rejeń tayar — sen búgin hár nársege úlgereseń! 📋"},
+        {"text": "Shay ishe otırıp, óz tarawımdaǵı jańalıqlardı oqıyman.", "trait": "researcher", "reaction": "Sen búgin kerek bolatuǵın bir jańa nárseni bilip aldıń. 🔍"},
+        {"text": "Jumısqa ádettegi joldan emes, jańa ádemi kóshe arqalı baraman.", "trait": "creator", "reaction": "Jańa jol saǵan bir neshe jańa ideya sıyladı. 🌈"}
+      ]
+    },
+    {
+      "text": "💼 Jumısqa keldiń. Komandańa jańa tapsırma berildi: qısqa waqıtta jańa joybar tayarlaw kerek. Sen ne isleyseń?",
+      "options": [
+        {"text": "Joybardıń ádettegiden ózgeshe, jarqın ideyasın usınaman.", "trait": "creator", "reaction": "Seniń ideyań hámmeniń dıqqatın tarttı! 💡"},
+        {"text": "Hámmeniń pikirin tıńlap, kimge járdem kerek ekenin sorayman.", "trait": "helper", "reaction": "Komandań ózin qollap-quwatlanǵanday sezdi hám jumıs tez júrdi. 🤝"},
+        {"text": "Wazıypalardı bólistirip, joybar ushın juwapkershilikti óz moynıma alaman.", "trait": "leader", "reaction": "Komanda seniń rejeńe súyenip, birden jumısqa kiristi. 🚀"}
+      ]
+    },
+    {
+      "text": "⚠️ Túske jaqın kútilmegen másele shıqtı: joybardıń bir bólimi islemey qaldı. Sen ne isleyseń?",
+      "options": [
+        {"text": "Komandanı jıynap, kim neni dúzetetuǵının tez belgileymen.", "trait": "leader", "reaction": "Seniń anıq sheshimiń komandanı tınıshlandırdı. 🧭"},
+        {"text": "Máseleniń sebebin tabıw ushın hámmesin qádemme-qádem tekserip shıǵaman.", "trait": "researcher", "reaction": "Sen qátelikti taptıń hám onı qalay dúzetiwdi túsindiń. 🔧"},
+        {"text": "Abırjıp qalǵan kásiplesime tınıshlanıwǵa járdem berip, birge sheshim izleymen.", "trait": "helper", "reaction": "Birge islep, ekewiń máseleni tez sheshtińler. 💞"}
+      ]
+    },
+    {
+      "text": "👥 Tústen keyin komandań menen úlken tanıstırıwǵa tayarlanıp atırsızlar. Sen qaysı bólimin alasań?",
+      "options": [
+        {"text": "Kerekli maǵlıwmatlardı jıynap, hár bir pikirdi dálil menen bekkemleymen.", "trait": "researcher", "reaction": "Seniń dálilleriń tanıstırıwdı isenimli etti. 📊"},
+        {"text": "Komanda atınan sahnaǵa shıǵıp, tanıstırıwdı ózim sóyleymen.", "trait": "leader", "reaction": "Sen isenimli sóylediń, al zal seni dıqqat penen tıńladı. 🎤"},
+        {"text": "Tanıstırıwdıń kórkem dizaynın hám súwretlerin tayarlayman.", "trait": "creator", "reaction": "Tanıstırıwıń kózdi quwandıratuǵın boldı! 🎨"}
+      ]
+    },
+    {
+      "text": "📩 Keshke jaqın saǵan kútilmegen usınıs keldi: basqa qaladaǵı jas qızlarǵa óz tájiriybeń haqqında aytıp beriw. Sen ne isleyseń?",
+      "options": [
+        {"text": "Usınısqa birden razı bolıp, ushırasıwdı ózim shólkemlestiremen.", "trait": "leader", "reaction": "Sen batıl qádem jasadıń hám jańa imkaniyattıń esigin ashtıń. 🚪"},
+        {"text": "Óz jolım haqqında qısqa hám qızıqlı video tayarlap alıp baraman.", "trait": "creator", "reaction": "Seniń videoń qızlardı óz armanına umtılıwǵa ruwxlandırdı. 🎬"},
+        {"text": "Qızlardıń sorawların aldınnan jıynap, olarǵa eń kerekli keńeslerdi tayarlayman.", "trait": "helper", "reaction": "Qızlar keńesleriń ushın raxmet ayttı — sen olar ushın haqıyqıy mentor boldıń. 🌷"}
+      ]
+    },
+    {
+      "text": "🌙 Keshqurın úyge qayttıń. Kún juwmaqlandı. Bul kúndi qalay juwmaqlaysań?",
+      "options": [
+        {"text": "Shańaraǵım menen kún haqqında sóylesip, olardı da dıqqat penen tıńlayman.", "trait": "helper", "reaction": "Shańaraǵıń seniń menen maqtanadı, al sen olardıń qollawın sezeseń. 🏡"},
+        {"text": "Kúnniń eń jaqsı sátlerin súwretler menen kishkene albomǵa jıynayman.", "trait": "creator", "reaction": "Seniń albomıń bul kúnniń jaqsı esteligi bolıp qaldı. 📸"},
+        {"text": "Búgin neni úyrengenimdi jazıp, erteńgi kún ushın juwmaq shıǵaraman.", "trait": "researcher", "reaction": "Hár kúnnen sabaq alıw seni jáne de kúshli etedi. 📓"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "💪 Ózińe isenim",
+  "intro": "Tómende 10 pikir bar. Hár birin oqıp, onıń óziń haqqında qanshelli durıs ekenin belgile. Durıs yamasa nadurıs juwap joq — tek óz sezimiń boyınsha juwap ber. 🌱",
+  "disclaimer": "Bul test diagnoz emes, tek ózińdi jaqsıraq túsiniwge járdem beredi. Soraw bolsa, mektep psixologına múrájat et.",
+  "scale": [
+    {"label": "Tolıq kelisemen", "value": 4},
+    {"label": "Kelisemen", "value": 3},
+    {"label": "Kelispeymen", "value": 2},
+    {"label": "Pútkilley kelispeymen", "value": 1}
+  ],
+  "statements": [
+    {"text": "Men jańa nárselerdi úyreniwge qábiletli ekenimdi bilemen.", "reverse": false},
+    {"text": "Qáte jiberip qoysam, uzaq waqıt ózimdi ayıplap júremen.", "reverse": true},
+    {"text": "Klasta óz pikirimdi ashıq ayta alaman.", "reverse": false},
+    {"text": "Ózime kishi maqsetler qoyıp, olarǵa jetiwge háreket etemen.", "reverse": false},
+    {"text": "Tanıs emes isti baslawǵa kóbinese batılım jetpeydi.", "reverse": true},
+    {"text": "Qátelerimnen bir nárse úyrenip, qaytadan urınıp kóremen.", "reverse": false},
+    {"text": "Pikirim basqalardıń pikirinen ózgeshe bolsa, únsiz qalıwdı tańlayman.", "reverse": true},
+    {"text": "Qıyın tapsırma berilse de, onı orınlay alatuǵınıma isenemen.", "reverse": false},
+    {"text": "Maqset qoysam da, kóbinese onı yarım jolda taslap ketemen.", "reverse": true},
+    {"text": "Jańa xobbi yamasa klubqa qatnasıp kóriw maǵan qızıq.", "reverse": false}
+  ],
+  "levels": [
+    {
+      "key": "level_1",
+      "min": 10,
+      "max": 22,
+      "title": "Isenimińdi bekkemlew waqtı",
+      "text": "Házir sen ózińe kóbirek isenim kerek ekenin seziwiń múmkin — bul tábiyiy jaǵday. Isenim de bulshıq et sıyaqlı: shınıǵıw menen áste-aqırın bekkemlenedi. Seniń ishki kúshiń bar, onı kishi qádemler arqalı ashıwǵa boladı. Tómendegi shınıǵıwlardı sınap kór. 💛",
+      "tips": [
+        "Hár kúni keshte búgin qolıńnan kelgen 3 nárseni jazıp bar — hátte eń kishisin de.",
+        "Bir hápte ishinde bir kishi maqset qoy (mısalı, sabaqta bir ret qol kóteriw) hám onı orınlaǵanıńda ózińdi maqta.",
+        "Óziń isenetuǵın dosıńa yamasa úlken adamǵa oyıńdı bólis — qollap-quwatlaw isenimdi bekkemleydi."
+      ]
+    },
+    {
+      "key": "level_2",
+      "min": 23,
+      "max": 31,
+      "title": "Jaqsı tiykar",
+      "text": "Seniń ózińe isenimiń jaqsı tiykarǵa iye: sen qábiletleriń haqqında bileseń hám kóp jaǵdayda óz pikirińdi aytasań. Geyde ikkilenip qalıw tábiyiy — hár bir adam usınday sezimdi basınan ótkeredi. Kúshli tárepleriń ústinde islep, isenimińdi jáne de bekkemley alasań. 🌿",
+      "tips": [
+        "Hápte sayın ózińe bir jańa, azǵana qıyın tapsırma tańla hám onı aqırına jetkiz.",
+        "Qáte jibergenińde «Bunnan ne úyrendim?» dep ózińnen sora.",
+        "Klasta yamasa toparda óz pikirińdi aytıw ushın jáne bir batıl qádem tasla."
+      ]
+    },
+    {
+      "key": "level_3",
+      "min": 32,
+      "max": 40,
+      "title": "Joqarı isenim",
+      "text": "Sen óz kúshińe iseneseń, pikirińdi ashıq aytasań hám jańa nárselerden qorıqpaysań — bul ájayıp! Usınday isenim basqalardı da ruwxlandıradı. Endi bul kúshti liderlik hám basqalardı qollap-quwatlaw ushın paydalana alasań. 🌟",
+      "tips": [
+        "Klasıńda yamasa mektepte bir joybardı basqarıwdı óz moynıńa al.",
+        "Ózine isenimi az doslarıńdı qollap-quwatla: olardı tıńla hám ruwxlandır.",
+        "Úlken maqset qoyıp, onı kishi qádemlerge bólip, rejeli túrde orınla."
+      ]
+    }
+  ]
+}
