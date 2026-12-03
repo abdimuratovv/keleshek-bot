@@ -33,8 +33,12 @@ def test_router_order_and_fallback_last():
 
 
 def test_build_router_can_be_called_twice():
-    # sub-routers are created per call, so two dispatchers can each get a tree
-    assert build_router() is not build_router()
+    # sub-routers are created per call; reusing one would raise "already attached"
+    first, second = build_router(), build_router()
+    expected = ["registration", "admin", "modules", "menu"]
+    assert [s.name for s in first.sub_routers] == expected
+    assert [s.name for s in second.sub_routers] == expected
+    assert first.sub_routers[0] is not second.sub_routers[0]
 
 
 def test_option_count_matches_content(real_content):
@@ -66,6 +70,13 @@ def test_answer_verdict_passes_through_stale_and_duplicate(real_content):
     assert answer_verdict(real_content, run, _cb(run, module="career")) == "stale"
     waiting = apply_answer(run, 1)  # quiz now waits for "next"
     assert answer_verdict(real_content, waiting, _cb(run, opt=1)) == "duplicate"
+
+
+def test_answer_verdict_finished_run_is_duplicate(real_content):
+    run = new_run("career")
+    run.index = 12  # finished run kept in FSM data; a forged q=12 must not IndexError
+    assert answer_verdict(real_content, run, _cb(run, q=12)) == "duplicate"
+    assert answer_verdict(real_content, run, _cb(run, q=11)) == "duplicate"
 
 
 class _FakeRepo:

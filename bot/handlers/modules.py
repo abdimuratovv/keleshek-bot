@@ -1,4 +1,5 @@
 """The shared runner for all four modules (questions, answers, "next", result)."""
+import logging
 from typing import Literal
 
 from aiogram import Router
@@ -12,6 +13,8 @@ from bot.keyboards import AnswerCB, NextCB, letters_kb, next_kb, result_kb, scal
 from bot.render import render_question, render_quiz_feedback, render_result, render_story_reaction
 from bot.session import (RunState, apply_answer, apply_next, classify, compute_result,
                          is_complete, new_run, total_questions)
+
+log = logging.getLogger(__name__)
 
 Verdict = Literal["ok", "duplicate", "stale"]
 
@@ -29,11 +32,16 @@ def option_count(content: Content, module: str, index: int) -> int:
 
 
 def answer_verdict(content: Content, state: RunState | None, cb: AnswerCB) -> Verdict:
-    """`classify` plus an option range check: a forged/out-of-range option is ignored."""
+    """`classify` plus range checks: a forged/out-of-range option, or any answer to an
+    already finished run, is ignored."""
     verdict = classify(state, cb.module, cb.run, cb.q, "answer")
-    if verdict == "ok" and not 0 <= cb.opt < option_count(content, state.module, state.index):
+    if verdict != "ok":
+        return verdict
+    if is_complete(state, total_questions(content, state.module)):
         return "duplicate"
-    return verdict
+    if not 0 <= cb.opt < option_count(content, state.module, state.index):
+        return "duplicate"
+    return "ok"
 
 
 def question_view(content: Content, run: RunState) -> tuple[str, InlineKeyboardMarkup]:
@@ -61,9 +69,27 @@ async def _stale(callback: CallbackQuery, content: Content) -> None:
     await send_main_menu_to(callback, content)
 
 
+async def _write_run(state: FSMContext, content: Content, run: RunState) -> bool:
+    """Store the advanced run; returns True if it is now complete.
+
+    A finished run is kept in the data (with no FSM state) instead of being cleared, so a
+    late double tap on the last button of that run classifies as "duplicate", not "stale".
+    """
+    if is_complete(run, total_questions(content, run.module)):
+        await state.set_state(None)
+        await state.set_data({"run": run.to_dict()})
+        return True
+    await state.update_data(run=run.to_dict())
+    return False
+
+
 async def _finish(callback: CallbackQuery, repo: Repo, content: Content, run: RunState) -> None:
     result_key, score, details = compute_result(content, run)
-    await repo.save_attempt(callback.from_user.id, run.module, result_key, score, details)
+    try:
+        await repo.save_attempt(callback.from_user.id, run.module, result_key, score, details)
+    except Exception:
+        # the user still sees the result; only the stored attempt is missing
+        log.exception("save_attempt failed for %s/%s", callback.from_user.id, run.module)
     await show(callback, render_result(content, run.module, result_key, score, details),
                result_kb(content.texts, run.module))
 
@@ -84,12 +110,9 @@ async def on_answer(callback: CallbackQuery, callback_data: AnswerCB, state: FSM
         await callback.answer()
         return
     run = apply_answer(run, callback_data.opt)
-    complete = is_complete(run, total_questions(content, run.module))
-    if complete:
-        await state.clear()
-    else:
-        await state.update_data(run=run.to_dict())
+    complete = await _write_run(state, content, run)
     # --- state written; I/O from here on ---
+    await callback.answer()  # answer first, so a failing edit/DB call can't leave a spinner
     texts, q = content.texts, run.index
     if run.awaiting_next and run.module == "quiz":
         await show(callback, render_quiz_feedback(content, q, callback_data.opt),
@@ -101,7 +124,6 @@ async def on_answer(callback: CallbackQuery, callback_data: AnswerCB, state: FSM
         await _finish(callback, repo, content, run)
     else:
         await show(callback, *question_view(content, run))
-    await callback.answer()
 
 
 async def on_next(callback: CallbackQuery, callback_data: NextCB, state: FSMContext,
@@ -117,17 +139,13 @@ async def on_next(callback: CallbackQuery, callback_data: NextCB, state: FSMCont
         await callback.answer()
         return
     run = apply_next(run)
-    complete = is_complete(run, total_questions(content, run.module))
-    if complete:
-        await state.clear()
-    else:
-        await state.update_data(run=run.to_dict())
+    complete = await _write_run(state, content, run)
     # --- state written; I/O from here on ---
+    await callback.answer()
     if complete:
         await _finish(callback, repo, content, run)
     else:
         await show(callback, *question_view(content, run))
-    await callback.answer()
 
 
 async def text_during_run(message: Message, content: Content) -> None:
