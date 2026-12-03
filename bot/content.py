@@ -62,6 +62,7 @@ REQUIRED_TEXTS: dict[str, set[str]] = {
     "taken_at": {"date"},
     "about": set(),
     "scores_title": set(),
+    "primary_trait": set(),
     "secondary_trait": set(),
     "cmd_start_desc": set(),
     "cmd_menu_desc": set(),
