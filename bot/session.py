@@ -23,11 +23,29 @@ class RunState:
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "RunState | None":
-        if not d:
+        if not isinstance(d, dict):
             return None
-        return cls(module=d["module"], run_id=d["run_id"], index=d.get("index", 0),
-                   answers=list(d.get("answers", [])),
-                   awaiting_next=bool(d.get("awaiting_next", False)))
+        module, run_id = d.get("module"), d.get("run_id")
+        index, answers = d.get("index", 0), d.get("answers", [])
+        awaiting = d.get("awaiting_next", False)
+        if (not isinstance(module, str) or not isinstance(run_id, str)
+                or isinstance(index, bool) or not isinstance(index, int)
+                or not isinstance(answers, list) or not isinstance(awaiting, bool)):
+            return None
+        return cls(module=module, run_id=run_id, index=index, answers=list(answers),
+                   awaiting_next=awaiting)
+
+
+def option_letter(i: int) -> str:
+    """A, B, C, ... for option index i (shared by messages and keyboards)."""
+    return chr(ord("A") + i)
+
+
+def total_questions(content: Content, module: str) -> int:
+    return {"career": len(content.career.questions),
+            "confidence": len(content.confidence.statements),
+            "quiz": len(content.quiz.questions),
+            "story": len(content.story.scenes)}[module]
 
 
 def new_run(module: str) -> RunState:

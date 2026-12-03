@@ -63,6 +63,7 @@ REQUIRED_TEXTS: dict[str, set[str]] = {
     "about": set(),
     "scores_title": set(),
     "primary_trait": set(),
+    "trait_directions": set(),
     "secondary_trait": set(),
     "cmd_start_desc": set(),
     "cmd_menu_desc": set(),

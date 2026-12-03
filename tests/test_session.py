@@ -1,6 +1,6 @@
 from bot.keyboards import AnswerCB, NextCB, MenuCB
 from bot.session import (RunState, apply_answer, apply_next, classify, compute_result,
-                         is_complete, new_run)
+                         is_complete, new_run, option_letter, total_questions)
 
 
 def test_duplicate_tap_is_ignored():
@@ -71,6 +71,19 @@ def test_roundtrip_dict():
     s = new_run("story")
     assert RunState.from_dict(s.to_dict()) == s
     assert RunState.from_dict(None) is None
+
+
+def test_from_dict_malformed_returns_none():
+    for bad in ({}, {"foo": 1}, {"module": "quiz"}, {"run_id": "abc123"},
+                {"module": 1, "run_id": "x"}, {"module": "quiz", "run_id": "x", "index": "2"},
+                {"module": "quiz", "run_id": "x", "answers": "ab"}, "junk", [], None):
+        assert RunState.from_dict(bad) is None, bad
+    assert RunState.from_dict({"module": "quiz", "run_id": "x"}) == RunState("quiz", "x")
+
+
+def test_total_questions_and_letters(real_content):
+    assert [total_questions(real_content, m) for m in ("career", "confidence", "quiz", "story")]         == [12, 10, 10, 6]
+    assert [option_letter(i) for i in range(4)] == list("ABCD")
 
 
 def test_run_ids_are_short_hex():

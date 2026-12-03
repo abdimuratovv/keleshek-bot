@@ -3,6 +3,7 @@ from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from bot.content import MODULE_IDS
+from bot.session import option_letter
 
 
 class MenuCB(CallbackData, prefix="m"):
@@ -38,7 +39,7 @@ def main_menu_kb(texts: dict[str, str]) -> InlineKeyboardMarkup:
 
 
 def letters_kb(texts: dict[str, str], module: str, run: str, q: int, n: int) -> InlineKeyboardMarkup:
-    letters = [_btn(chr(ord("A") + i), AnswerCB(module=module, run=run, q=q, opt=i))
+    letters = [_btn(option_letter(i), AnswerCB(module=module, run=run, q=q, opt=i))
                for i in range(n)]
     return InlineKeyboardMarkup(inline_keyboard=[letters, _menu_row(texts)])
 

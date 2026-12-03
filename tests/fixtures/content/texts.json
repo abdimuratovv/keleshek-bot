@@ -27,6 +27,7 @@
   "about": "about",
   "scores_title": "scores_title",
   "primary_trait": "primary_trait",
+  "trait_directions": "trait_directions",
   "secondary_trait": "secondary_trait",
   "cmd_start_desc": "cmd_start_desc",
   "cmd_menu_desc": "cmd_menu_desc",

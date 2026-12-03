@@ -6,7 +6,7 @@ from typing import Mapping, Sequence
 from bot.content import CONFIDENCE_RANGE, MODULE_IDS, Content
 from bot.db import Attempt
 from bot.scoring import score_bar
-from bot.session import RunState
+from bot.session import RunState, option_letter, total_questions
 from bot.timeutil import fmt_local
 
 
@@ -14,12 +14,8 @@ def _b(text: str) -> str:
     return f"<b>{escape(text)}</b>"
 
 
-def _letter(i: int) -> str:
-    return chr(ord("A") + i)
-
-
 def _options(options: Sequence[str]) -> str:
-    return "\n".join(f"{_letter(i)}) {escape(o)}" for i, o in enumerate(options))
+    return "\n".join(f"{option_letter(i)}) {escape(o)}" for i, o in enumerate(options))
 
 
 def _bullets(items: Sequence[str]) -> str:
@@ -41,17 +37,10 @@ def _question_body(content: Content, module: str, index: int) -> str:
     return f"{_b(scene.text)}\n\n{_options([o.text for o in scene.options])}"
 
 
-def _total(content: Content, module: str) -> int:
-    return {"career": len(content.career.questions),
-            "confidence": len(content.confidence.statements),
-            "quiz": len(content.quiz.questions),
-            "story": len(content.story.scenes)}[module]
-
-
 def render_question(content: Content, state: RunState) -> str:
     module = content.module(state.module)
     progress = content.texts["progress"].format(current=state.index + 1,
-                                                total=_total(content, state.module))
+                                                total=total_questions(content, state.module))
     parts = []
     if state.index == 0:
         parts.append(f"{_b(module.title)}\n{escape(module.intro)}")
@@ -63,9 +52,9 @@ def render_quiz_feedback(content: Content, q: int, chosen: int) -> str:
     question = content.quiz.questions[q]
     t = content.texts
     verdict = t["correct"] if chosen == question.correct else t["incorrect"]
-    answer = f"{_letter(question.correct)}) {question.options[question.correct]}"
+    answer = f"{option_letter(question.correct)}) {question.options[question.correct]}"
     return (f"{_b(question.text)}\n\n"
-            f"{escape(_letter(chosen))}) {escape(question.options[chosen])}\n\n"
+            f"{escape(option_letter(chosen))}) {escape(question.options[chosen])}\n\n"
             f"{escape(verdict)}\n"
             f"{escape(t['correct_answer'].format(answer=answer))}\n\n"
             f"{escape(question.explanation)}")
@@ -75,7 +64,7 @@ def render_story_reaction(content: Content, q: int, chosen: int) -> str:
     scene = content.story.scenes[q]
     option = scene.options[chosen]
     return (f"{_b(scene.text)}\n\n"
-            f"{escape(_letter(chosen))}) {escape(option.text)}\n\n"
+            f"{escape(option_letter(chosen))}) {escape(option.text)}\n\n"
             f"{escape(option.reaction)}")
 
 
@@ -127,7 +116,7 @@ def _render_story(content: Content, result_key: str, details: Mapping) -> str:
     trait = content.story.traits[result_key]
     parts = [f"{escape(t['primary_trait'])} {_b(trait.name)}\n{escape(trait.description)}"]
     names = ", ".join(escape(content.career.directions[d].name) for d in trait.directions)
-    parts.append(names)
+    parts.append(f"{_b(t['trait_directions'])}\n{names}")
     parts.append(_bullets(trait.tips))
     secondary = details.get("secondary")
     if secondary:

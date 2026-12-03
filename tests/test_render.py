@@ -71,6 +71,7 @@ def test_quiz_result_shows_fraction(real_content):
 def test_story_result_primary_and_secondary(real_content):
     c = real_content
     text = render_result(c, "story", "leader", 3, {"secondary": "helper"})
+    assert c.texts["trait_directions"] in text
     assert c.texts["primary_trait"] in text and c.texts["secondary_trait"] in text
     assert c.story.traits["helper"].name in text
     plain = render_result(c, "story", "leader", 3, {"secondary": None})
@@ -194,8 +195,8 @@ def test_other_keyboards(real_content):
     assert _rows(next_kb(t, "quiz", "abc123", 0))[0] == [t["btn_next"]]
     assert _rows(next_kb(t, "quiz", "abc123", 0))[-1] == [t["btn_main_menu"]]
     res = result_kb(t, "quiz")
-    assert _rows(res) == [[t["btn_retry"]], [t["btn_main_menu"]]] or \
-        _rows(res) == [[t["btn_retry"], t["btn_main_menu"]]]
+    assert _rows(res) == [[t["btn_retry"]], [t["btn_main_menu"]]]
+    assert kb_actions(res) == ["quiz", "home"]
     assert kb_actions(my_results_kb(t, ["quiz", "story"])) == ["quiz", "story", "home"]
     assert kb_actions(home_kb(t)) == ["home"]
 
