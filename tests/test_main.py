@@ -19,6 +19,44 @@ async def test_health(aiohttp_client):
         await bot.session.close()
 
 
+async def test_ping_without_engine(aiohttp_client):
+    bot = Bot("123456:TEST")
+    try:
+        client = await aiohttp_client(create_web_app(bot, Dispatcher(), "sekret"))
+        r = await client.get("/ping")
+        assert r.status == 200 and await r.text() == "ok"
+        r = await client.head("/ping")
+        assert r.status == 200
+    finally:
+        await bot.session.close()
+
+
+async def test_ping_queries_db(aiohttp_client, tmp_path):
+    bot = Bot("123456:TEST")
+    engine = make_engine(f"sqlite+aiosqlite:///{(tmp_path / 'p.db').as_posix()}")
+    try:
+        await init_db(engine)
+        client = await aiohttp_client(create_web_app(bot, Dispatcher(), "sekret", engine))
+        r = await client.get("/ping")
+        body = await r.text()
+        assert r.status == 200 and body == "ok" and len(body) < 100
+    finally:
+        await bot.session.close()
+        await engine.dispose()
+
+
+async def test_ping_survives_db_error(aiohttp_client, tmp_path):
+    bot = Bot("123456:TEST")
+    engine = make_engine(f"sqlite+aiosqlite:///{(tmp_path / 'empty.db').as_posix()}")
+    try:  # no init_db: table "users" is missing, so the query fails
+        client = await aiohttp_client(create_web_app(bot, Dispatcher(), "sekret", engine))
+        r = await client.get("/ping")
+        assert r.status == 200 and await r.text() == "ok, db error"
+    finally:
+        await bot.session.close()
+        await engine.dispose()
+
+
 async def test_webhook_rejects_wrong_secret(aiohttp_client):
     bot = Bot("123456:TEST")
     try:

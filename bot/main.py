@@ -1,4 +1,4 @@
-"""Entrypoint: polling (local) or webhook + GET /health (Render)."""
+"""Entrypoint: polling (local) or webhook + GET /health and GET /ping (Render)."""
 from __future__ import annotations
 
 import asyncio
@@ -15,7 +15,8 @@ from aiogram.types import BotCommand
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
 from dotenv import load_dotenv
-from sqlalchemy.ext.asyncio import async_sessionmaker
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 
 from bot.config import ConfigError, Settings, load_settings
 from bot.content import Content, ContentError, load_content
@@ -25,6 +26,8 @@ from bot.handlers import build_router
 log = logging.getLogger("bot")
 
 WEBHOOK_PATH = "/webhook"
+ENGINE_KEY = web.AppKey("engine", AsyncEngine)
+PING_DB_TIMEOUT = 5  # seconds; cron-job.org gives up after 30
 
 
 def build_dispatcher(settings: Settings, repo: Repo, content: Content) -> Dispatcher:
@@ -38,12 +41,34 @@ def build_dispatcher(settings: Settings, repo: Repo, content: Content) -> Dispat
 
 
 async def health(_request: web.Request) -> web.Response:
+    """Render's own health check: no database, just "OK"."""
     return web.Response(text="OK")
 
 
-def create_web_app(bot: Bot, dp: Dispatcher, webhook_secret: str) -> web.Application:
+async def ping(request: web.Request) -> web.Response:
+    """Keep-alive for cron-job.org: wakes Render and runs one tiny query so Supabase
+    sees activity. Always a few bytes and status 200, even if the database is down,
+    so the pinger keeps the bot awake; database errors go to the log."""
+    engine = request.app.get(ENGINE_KEY)
+    if engine is None:
+        return web.Response(text="ok")
+    try:
+        async with asyncio.timeout(PING_DB_TIMEOUT):
+            async with engine.connect() as conn:
+                await conn.execute(text("SELECT 1 FROM users LIMIT 1"))
+    except Exception as e:  # noqa: BLE001 - any DB problem must not break the ping
+        log.warning("ping: bazaga ulanib bo'lmadi: %r", e)
+        return web.Response(text="ok, db error")
+    return web.Response(text="ok")
+
+
+def create_web_app(bot: Bot, dp: Dispatcher, webhook_secret: str,
+                   engine: AsyncEngine | None = None) -> web.Application:
     app = web.Application()
+    if engine is not None:
+        app[ENGINE_KEY] = engine
     app.router.add_get("/health", health)
+    app.router.add_get("/ping", ping)
     SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=webhook_secret).register(app, path=WEBHOOK_PATH)
     setup_application(app, dp, bot=bot)
     return app
@@ -55,10 +80,11 @@ async def run_polling(settings: Settings, bot: Bot, dp: Dispatcher) -> None:
     await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
 
 
-async def run_webhook(settings: Settings, bot: Bot, dp: Dispatcher) -> None:
+async def run_webhook(settings: Settings, bot: Bot, dp: Dispatcher,
+                      engine: AsyncEngine | None = None) -> None:
     """Serve inside the caller's event loop (the DB pool is bound to it)."""
     assert settings.webhook_secret and settings.base_url
-    app = create_web_app(bot, dp, settings.webhook_secret)
+    app = create_web_app(bot, dp, settings.webhook_secret, engine)
     runner = web.AppRunner(app)
     await runner.setup()
     try:
@@ -93,7 +119,7 @@ async def _serve(settings: Settings, content: Content) -> None:
             BotCommand(command="menu", description=content.texts["cmd_menu_desc"]),
         ])
         if settings.bot_mode == "webhook":
-            await run_webhook(settings, bot, dp)
+            await run_webhook(settings, bot, dp, engine)
         else:
             await run_polling(settings, bot, dp)
     finally:

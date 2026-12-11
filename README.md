@@ -64,12 +64,14 @@ Qoraqalpoq tilidagi Telegram bot (aiogram 3): ism-familiya bilan ro'yxatdan o'ti
 
 ## 4. Servisni uyg'oq tutish (cron-job.org)
 
-Render bepul servisi 15 daqiqa so'rov bo'lmasa uxlaydi. cron-job.org'da yangi cron job yarating:
+Render bepul servisi 15 daqiqa so'rov bo'lmasa uxlaydi, Supabase bepul loyihasi esa 7 kun bazaga so'rov bo'lmasa pauzaga tushadi. cron-job.org'da cron job yarating:
 
-- URL: `GET https://<servis>.onrender.com/health`
+- URL: `https://<servis>.onrender.com/ping`
+- **Advanced -> Request method: `HEAD`** (javob tanasi bo'lmaydi, shuning uchun "Response data too big" xatosi chiqmaydi - masalan, Render uyg'onayotganda o'zining katta HTML sahifasini qaytarsa ham).
 - Jadval: har 10 daqiqada.
 
-`/health` bazaga murojaat qilmaydi, faqat `OK` qaytaradi.
+`/ping` bazaga bitta kichik so'rov (`SELECT 1 FROM users LIMIT 1`) yuboradi - bu Supabase'ni ham uyg'oq tutadi - va har doim qisqa `ok` qaytaradi (baza ishlamasa ham `200`, xato log'ga yoziladi).
+`/health` faqat Render'ning Health Check'i uchun: bazaga murojaat qilmaydi, faqat `OK` qaytaradi.
 
 ## 5. Cheklovlar
 
